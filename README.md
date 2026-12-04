@@ -8,7 +8,7 @@ Aplicação de console em Java com CRUD completo de **Professor (1) : Turma (N)*
 
 ## Funcionalidades
 
-- **CRUD** de professores e turmas (cadastrar, listar, buscar, atualizar e excluir), com validação de CPF, e-mail, telefone, CEP e demais campos.
+- **CRUD** de professores e turmas (cadastrar, listar, buscar, atualizar e excluir), com validação de formato de CPF (11 dígitos), e-mail, telefone, CEP e demais campos.
 - **ViaCEP:** o CEP preenche o endereço do professor. Se a rede falhar, tenta 3 vezes e depois pede o endereço manualmente.
 - **Backup** por serialização em `backup/escola.ser`.
 - O banco e as tabelas são **criados automaticamente** na primeira execução.
@@ -70,7 +70,7 @@ Na primeira vez o Maven baixa as dependências. Aparece o banner **ESCOLA DE IDI
 
 **Alternativa (IntelliJ):** *File > Open*, escolha a pasta do projeto, aguarde o Maven carregar e execute a classe `Main`.
 
-**Teste rápido:** cadastre um professor (CPF válido para teste: `529.982.247-25`, CEP: `01001-000`) e depois uma turma presencial e uma online.
+**Teste rápido:** cadastre um professor (CPF com 11 dígitos, por exemplo `111.111.111-11`; CEP: `01001-000`) e depois uma turma presencial e uma online.
 
 ## Deu erro?
 
