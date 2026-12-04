@@ -50,7 +50,12 @@ Confira com `java -version` (deve mostrar 21) e `mvn -v`.
 
 ## Como executar
 
-1. Baixe o projeto: clone o repositório ou use *Code > Download ZIP* no GitHub e extraia.
+1. Baixe o projeto:
+   ```
+   git clone https://github.com/gabriel-alvessilva/Escola-Idiomas.git
+   cd Escola-Idiomas
+   ```
+   Ou use *Code > Download ZIP* no GitHub e extraia.
 2. Deixe o MySQL ligado.
 3. Abra o terminal na pasta do projeto (a que contém o `pom.xml`):
    - **Windows:** no Explorador de Arquivos, entre na pasta, clique na barra de endereço, digite `cmd` e aperte Enter.
