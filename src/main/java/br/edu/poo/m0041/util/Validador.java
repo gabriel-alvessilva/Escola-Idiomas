@@ -26,11 +26,24 @@ public final class Validador {
         return v.trim();
     }
 
-    /** Aceita qualquer CPF com 11 dígitos (não confere os dígitos verificadores). */
     public static String cpf(String v) throws ValidacaoException {
         String d = v == null ? "" : v.replaceAll("\\D", "");
         if (d.length() != 11) throw new ValidacaoException("O CPF deve ter 11 dígitos.");
+        if (d.chars().distinct().count() == 1) throw new ValidacaoException("CPF inválido.");
+        if (digito(d, 9) != d.charAt(9) - '0' || digito(d, 10) != d.charAt(10) - '0') {
+            throw new ValidacaoException("CPF inválido (dígitos verificadores não conferem).");
+        }
         return d;
+    }
+
+    /** Calcula o dígito verificador do CPF considerando os "tamanho" primeiros dígitos. */
+    private static int digito(String d, int tamanho) {
+        int soma = 0;
+        for (int i = 0; i < tamanho; i++) {
+            soma += (d.charAt(i) - '0') * (tamanho + 1 - i);
+        }
+        int resto = (soma * 10) % 11;
+        return resto == 10 ? 0 : resto;
     }
 
     public static String email(String v) throws ValidacaoException {
