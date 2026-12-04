@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 
-/** Firelink - Escola de Idiomas: CRUD Professor (1) : Turma (N) com MySQL, JDBC e ViaCEP. */
+/** Escola de Idiomas: CRUD Professor (1) : Turma (N) com MySQL, JDBC e ViaCEP. */
 public class Main {
 
     public static void main(String[] args) {
