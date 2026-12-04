@@ -1,95 +1,78 @@
-# Firelink - Escola de Idiomas
+# Escola de Idiomas
 
 **Autor:** Gabriel Alves da Silva
 
 Projeto desenvolvido para a disciplina de Programação Orientada a Objetos (POO).
 
-Aplicação de console em Java com CRUD completo de **Professor (1) : Turma (N)**, persistência em **MySQL** via JDBC e integração com a API pública **ViaCEP**, que preenche o endereço do professor a partir do CEP.
+Aplicação de console em Java com CRUD completo de **Professor (1) : Turma (N)**, persistência em **MySQL** via JDBC e integração com a API pública **ViaCEP**.
 
 ## Funcionalidades
 
-- **Professores:** cadastrar, listar, buscar por ID (mostra as turmas dele), atualizar e excluir.
-- **Turmas:** cadastrar (presencial ou online), listar, listar por professor, atualizar e excluir.
-- **Validações:** campos obrigatórios, CPF (com dígitos verificadores e duplicidade), e-mail, telefone, CEP, UF, link, capacidade e valores.
-- **API externa (ViaCEP):** digita o CEP e rua, bairro, cidade e UF são preenchidos. Se a rede falhar, o programa tenta até 3 vezes e, se ainda assim não conseguir, pede o endereço manualmente.
-- **Backup:** exporta professores e turmas para `backup/escola.ser` (serialização) e lê de volta.
+- **CRUD** de professores e turmas (cadastrar, listar, buscar, atualizar e excluir), com validação de CPF, e-mail, telefone, CEP e demais campos.
+- **ViaCEP:** o CEP preenche o endereço do professor. Se a rede falhar, tenta 3 vezes e depois pede o endereço manualmente.
+- **Backup** por serialização em `backup/escola.ser`.
 - O banco e as tabelas são **criados automaticamente** na primeira execução.
 
 ## Dependências necessárias
 
-| Item | Versão |
-|---|---|
-| JDK | 21 |
-| Maven | 3.9 ou superior |
-| MySQL Server | 8.x, com o usuário `root` sem senha |
-| mysql-connector-j | 9.1.0 (baixado pelo Maven, já está no `pom.xml`) |
-| Internet | necessária para o Maven e para a ViaCEP |
+| Item | Versão | Download |
+|---|---|---|
+| JDK | 21 | [Adoptium](https://adoptium.net/) |
+| Maven | 3.9 ou superior | [maven.apache.org](https://maven.apache.org/download.cgi) |
+| MySQL Server | 8.x | [dev.mysql.com](https://dev.mysql.com/downloads/mysql/) |
+| mysql-connector-j | 9.1.0 | baixado automaticamente pelo Maven (já está no `pom.xml`) |
 
-## Instalação e execução
+É preciso ter internet (Maven e ViaCEP).
 
-### Instalação
+**O projeto não usa senha:** ele conecta ao MySQL apenas com o usuário `root`. Para isso, o `root` do MySQL precisa estar configurado sem senha.
 
-Instale o que ainda não tiver:
+## Instalação
 
-- JDK 21: `adoptium.net`
-- Maven 3.9 ou superior: `maven.apache.org/download.cgi`
-- MySQL 8.x: `dev.mysql.com/downloads/mysql`, com o usuário `root` **sem senha**
-- macOS (Homebrew): `brew install openjdk@21 maven mysql` e depois `brew services start mysql`
+**Windows:** instale o JDK, o Maven (adicione a pasta `bin` dele ao `Path`) e o MySQL pelos links acima. O MySQL inicia sozinho como serviço.
 
-Depois, baixe o projeto (clone o repositório ou use *Code > Download ZIP* no GitHub e extraia) e deixe o MySQL ligado. No Windows ele costuma iniciar sozinho, como serviço `MySQL80`.
+**macOS (Homebrew):**
+```
+brew install --cask temurin@21
+brew install maven mysql
+brew services start mysql
+export JAVA_HOME=$(/usr/libexec/java_home -v 21)
+```
 
-As bibliotecas do projeto (`mysql-connector-j`) são baixadas automaticamente pelo Maven na primeira execução. O banco e as tabelas são criados pelo próprio programa.
+**Linux (Ubuntu 22.04 ou superior):**
+```
+sudo apt update
+sudo apt install openjdk-21-jdk maven mysql-server
+sudo systemctl start mysql
+sudo mysql -e "ALTER USER 'root'@'localhost' IDENTIFIED WITH caching_sha2_password BY '';"
+```
 
-### Execução
+Confira com `java -version` (deve mostrar 21) e `mvn -v`.
 
-**Antes de começar:** Java 21, Maven e MySQL instalados, com o MySQL ligado e o usuário `root` sem senha.
+## Como executar
 
-**Opção 1: Terminal**
-
-1. Abra o terminal na pasta do projeto (a que contém o `pom.xml`):
+1. Baixe o projeto: clone o repositório ou use *Code > Download ZIP* no GitHub e extraia.
+2. Deixe o MySQL ligado.
+3. Abra o terminal na pasta do projeto (a que contém o `pom.xml`):
    - **Windows:** no Explorador de Arquivos, entre na pasta, clique na barra de endereço, digite `cmd` e aperte Enter.
-   - **Mac:** abra o Terminal, digite `cd ` (com um espaço) e arraste a pasta do projeto para a janela. Aperte Enter.
-2. Execute:
+   - **macOS:** abra o Terminal, digite `cd ` (com um espaço) e arraste a pasta do projeto para a janela. Aperte Enter.
+   - **Linux:** abra o terminal e use `cd` até a pasta do projeto.
+4. Execute:
    ```
    mvn compile exec:java
    ```
 
-**Opção 2: IntelliJ**
+Na primeira vez o Maven baixa as dependências. Aparece o banner **ESCOLA DE IDIOMAS** e o menu principal.
 
-1. *File > Open* e escolha a pasta do projeto (a que contém o `pom.xml`).
-2. Aguarde o Maven carregar e execute a classe `Main` (`src/main/java/br/edu/poo/m0041/Main.java`).
+**Alternativa (IntelliJ):** *File > Open*, escolha a pasta do projeto, aguarde o Maven carregar e execute a classe `Main`.
 
-Ao iniciar, aparece o banner **FIRELINK - ESCOLA DE IDIOMAS**, a mensagem `Banco de dados pronto.` e o menu principal.
+**Teste rápido:** cadastre um professor (CPF válido para teste: `529.982.247-25`, CEP: `01001-000`) e depois uma turma presencial e uma online.
 
-### Configuração (opcional)
+## Deu erro?
 
-O programa lê o arquivo `.env`; se ele não existir, usa o `.env.example`, que já funciona em uma instalação padrão do MySQL:
-
-```
-DB_HOST=localhost
-DB_PORT=3306
-DB_NAME=escola_idiomas
-DB_USER=root
-```
-
-Para alterar algum valor, copie o `.env.example` para `.env` (`copy .env.example .env` no Windows, `cp .env.example .env` no macOS/Linux) e edite.
-
-### Deu erro?
-
-- **`mvn` não reconhecido:** o Maven não está instalado ou não está no PATH. Instale e abra um terminal novo.
-- **Versão do Java diferente de 21:** confira com `java -version` e instale o JDK 21.
-- **`Access denied for user`:** o `root` do MySQL tem senha. O projeto conecta sem senha.
+- **`mvn` não reconhecido, ou Java diferente de 21:** instale o Maven e o JDK 21 e abra um terminal novo.
+- **`Access denied for user`:** o `root` do MySQL tem senha. Para remover, rode no MySQL `ALTER USER 'root'@'localhost' IDENTIFIED BY '';` (no Linux, use o comando da instalação).
 - **`Communications link failure`:** o MySQL está desligado ou usa outra porta.
 - **`Arquivo .env não encontrado`:** o terminal não está na pasta do projeto (a que contém o `pom.xml`).
-- **Acentos estranhos no Windows:** rode `chcp 65001` antes do `mvn`.
-- **Aviso da ViaCEP:** não é erro do programa. Sem internet ou com a API lenta, ele tenta 3 vezes e depois pede o endereço digitado.
-
-## Roteiro rápido de teste
-
-1. `1 - Professores` → `1 - Cadastrar`. CPF válido para teste: `529.982.247-25`. CEP de teste: `01001-000`.
-2. `2 - Turmas` → `1 - Cadastrar` (escolha o ID do professor criado; teste uma turma presencial e uma online).
-3. Liste, atualize (Enter mantém o valor atual) e exclua. Tente excluir um professor que tem turmas: o programa bloqueia.
-4. `3 - Exportar backup` e depois `4 - Ler backup`.
 
 ## Estrutura
 
@@ -102,7 +85,7 @@ src/main/java/br/edu/poo/m0041
 ├── dao/                      CrudDAO (interface), ProfessorDAO, TurmaDAO (JDBC)
 ├── service/                  ViaCepService, BuscaCepTask (Thread), BackupService (serialização)
 ├── menu/                     ProfessorMenu, TurmaMenu
-├── util/                     Entrada (Scanner), Validador, Formatador, Idiomas
+├── util/                     Entrada (Scanner), Validador, Formatador, Idiomas, Escola
 └── exception/                ValidacaoException, CepInvalidoException,
                               RegistroNaoEncontradoException, DaoException
 ```
